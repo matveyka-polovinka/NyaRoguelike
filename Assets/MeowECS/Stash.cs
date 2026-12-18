@@ -113,7 +113,7 @@ namespace MeowECS
 
         private void ThrowIfNotAlive(Entity entity)
         {
-            if (entity.World != _world) throw new InvalidOperationException("Entity belongs to another world.");
+            if (entity.World != _world) throw new InvalidOperationException("Entity belongs to another _world.");
             if (!_world.IsAlive(entity.Id, entity.Generation)) throw new InvalidOperationException($"Entity {entity} is not alive.");
         }
 

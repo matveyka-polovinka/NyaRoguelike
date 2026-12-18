@@ -51,7 +51,7 @@ namespace MeowECS
             if (system is SystemBase systemBase)
             {
                 if (systemBase.World != null && systemBase.World != World)
-                    throw new InvalidOperationException("System already belongs to another world.");
+                    throw new InvalidOperationException("System already belongs to another _world.");
                 systemBase.World = World;
             }
 
@@ -78,7 +78,7 @@ namespace MeowECS
         public SystemsGroup AddGroup(SystemsGroup group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
-            if (group.World != World) throw new InvalidOperationException("Systems group belongs to another world.");
+            if (group.World != World) throw new InvalidOperationException("Systems group belongs to another _world.");
             _children.Add(group);
             if (_initialized) group.Initialize();
             return this;

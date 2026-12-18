@@ -130,7 +130,7 @@ namespace MeowECS
         public SystemsGroup AddSystemsGroup(int order, SystemsGroup group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
-            if (group.World != this) throw new InvalidOperationException("Systems group belongs to another world.");
+            if (group.World != this) throw new InvalidOperationException("Systems group belongs to another _world.");
 
             if (!_groups.TryGetValue(order, out var list))
             {
