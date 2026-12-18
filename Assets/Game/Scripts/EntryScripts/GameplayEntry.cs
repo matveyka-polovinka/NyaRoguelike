@@ -34,6 +34,7 @@ namespace Assets.Game.Scripts.EntryScripts
 
             _world.AddSystemsGroup(0, moveSystems);
         }
+
         private void Start() => _world.Initialize();
         private void Update() => _world.Update(Time.deltaTime);
         private void FixedUpdate() => _world.FixedUpdate(Time.fixedDeltaTime);
