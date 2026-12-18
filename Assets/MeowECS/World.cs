@@ -28,8 +28,6 @@ namespace MeowECS
             _free = new int[DefaultCapacity];
         }
 
-        public static World Create() => new World();
-
         public int EntityCount => _aliveCount;
 
         public FilterBuilder Filter => new FilterBuilder(this);
