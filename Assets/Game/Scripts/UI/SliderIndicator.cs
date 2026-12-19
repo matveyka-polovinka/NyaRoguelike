@@ -8,10 +8,6 @@ namespace Assets.Game.Scripts.UI
         [SerializeField] RectTransform _fill;
         [SerializeField] private float _offset;
 
-        [Space]
-
-        [SerializeField] private float _value;
-
         private float _offsetAwake;
         private float _maxScaleX;
         private float _scaleY;
@@ -24,8 +20,6 @@ namespace Assets.Game.Scripts.UI
             _offsetAwake = _fill.localPosition.x;
             _rightOffset = _offsetAwake + _maxScaleX / 2;
         }
-
-        private void Start() => SetValue(_value);
 
         public void SetValue(float percent)
         {
