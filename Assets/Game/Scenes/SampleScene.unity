@@ -780,10 +780,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69097113b62a56641bf7bbf8c91a9985, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _anchor: 0
+  _anchor: 2
   _fill: {fileID: 254236023}
-  _offset: -200
-  _value: 0.5
+  _offset: 200
+  _value: 1
 --- !u!1 &1935821487
 GameObject:
   m_ObjectHideFlags: 0
