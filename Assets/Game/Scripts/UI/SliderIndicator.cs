@@ -1,12 +1,22 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Game.Scripts.UI
 {
     public sealed class SliderIndicator : MonoBehaviour
     {
+        [Header("Scale")]
+
         [SerializeField] private SliderIndicatorAnchor _anchor;
         [SerializeField] RectTransform _fill;
         [SerializeField] private float _offset;
+
+        [Space]
+
+        [Header("Color")]
+
+        [SerializeField] private Gradient _gradient;
+        [SerializeField] private Image _image;
 
         private float _offsetAwake;
         private float _maxScaleX;
@@ -34,6 +44,8 @@ namespace Assets.Game.Scripts.UI
                 _ => LeftOffset(newScaleX)
             };
             _fill.localPosition = Vector2.right * offset;
+
+            _image.color = _gradient.Evaluate(percent);
         }
 
         private float LeftOffset(float x) => x / 2 - _offset;
