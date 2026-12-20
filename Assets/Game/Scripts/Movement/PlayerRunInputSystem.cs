@@ -1,5 +1,4 @@
-﻿using Assets.Game.Scripts.UI;
-using MeowECS;
+﻿using MeowECS;
 using UnityEngine.InputSystem;
 
 namespace Assets.Game.Scripts.Movement
@@ -8,7 +7,6 @@ namespace Assets.Game.Scripts.Movement
     public sealed class PlayerRunInputSystem : SystemBase
     {
         public PlayerInput Actions;
-        public SliderIndicator Indicator;
 
         private Entity _player;
 
@@ -34,8 +32,6 @@ namespace Assets.Game.Scripts.Movement
             {
                 toggle.Value = false;
             }
-
-            Indicator?.SetValue(value.Value);
         }
     }
 }

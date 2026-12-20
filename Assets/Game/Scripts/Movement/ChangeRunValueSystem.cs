@@ -1,4 +1,5 @@
-﻿using MeowECS;
+﻿using Assets.Game.Scripts.UI;
+using MeowECS;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Movement
@@ -8,6 +9,7 @@ namespace Assets.Game.Scripts.Movement
     {
         [SerializeField] private float _timeLimit;
         [SerializeField] private float _slowLimit;
+        [SerializeField] private SliderIndicator _indicator;
 
         private Entity _player;
 
@@ -66,6 +68,8 @@ namespace Assets.Game.Scripts.Movement
                     time.Value = _timeLimit;
                 }
             }
+
+            _indicator?.SetValue(time.Value / _timeLimit);
         }
     }
 }
