@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.UI
 {
-    public class SliderIndicator : MonoBehaviour
+    public sealed class SliderIndicator : MonoBehaviour
     {
         [SerializeField] private SliderIndicatorAnchor _anchor;
         [SerializeField] RectTransform _fill;
@@ -34,8 +34,6 @@ namespace Assets.Game.Scripts.UI
                 _ => LeftOffset(newScaleX)
             };
             _fill.localPosition = Vector2.right * offset;
-
-            Debug.Log($"{newScaleX}, {offset}");
         }
 
         private float LeftOffset(float x) => x / 2 - _offset;

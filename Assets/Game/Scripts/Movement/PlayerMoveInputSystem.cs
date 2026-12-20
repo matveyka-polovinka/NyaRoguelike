@@ -7,7 +7,7 @@ namespace Assets.Game.Scripts.Movement
     [System.Serializable]
     public sealed class PlayerMoveInputSystem : SystemBase
     {
-        [SerializeField] private PlayerInput _moveAction;
+        public PlayerInput Actions;
 
         private Entity _player;
 
@@ -22,7 +22,7 @@ namespace Assets.Game.Scripts.Movement
         public override void OnUpdate(float deltaTime)
         {
             ref var input = ref _player.GetComponent<MovementVelocity>();
-            input.Value = _moveAction.actions["Move"].ReadValue<Vector2>();
+            input.Value = Actions.actions["Move"].ReadValue<Vector2>();
         }
     }
 }

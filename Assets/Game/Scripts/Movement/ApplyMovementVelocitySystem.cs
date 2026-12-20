@@ -2,7 +2,7 @@
 
 namespace Assets.Game.Scripts.Movement
 {
-    public class ApplyMovementVelocitySystem : SystemBase, IFixedSystem
+    public sealed class ApplyMovementVelocitySystem : SystemBase, IFixedSystem
     {
         public void OnFixedUpdate(float deltaTime)
         {
@@ -21,9 +21,9 @@ namespace Assets.Game.Scripts.Movement
             // И проходим по каждой сущости
             foreach (var entity in entities)
             {
-                ref MovementVelocity velocity = ref stashVelocity.GetRef(entity);
-                ref RigidbodyComponent rb = ref stashRb.GetRef(entity);
-                ref MovementSpeed speed = ref stashSpeed.GetRef(entity);
+                ref var velocity = ref stashVelocity.GetRef(entity);
+                ref var rb = ref stashRb.GetRef(entity);
+                ref var speed = ref stashSpeed.GetRef(entity);
 
                 rb.Value.linearVelocity = speed.Value * deltaTime * velocity.Value;
             }

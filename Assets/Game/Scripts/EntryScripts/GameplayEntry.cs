@@ -11,6 +11,9 @@ namespace Assets.Game.Scripts.EntryScripts
         [SerializeField] private Rigidbody2D _playerRb;
         [SerializeField] private float _playerSpeed;
         [SerializeField] private PlayerMoveInputSystem _playerMoveInput;
+        [SerializeField] private PlayerRunInputSystem _playerRunInput;
+        [SerializeField] private ChangeRunValueSystem _changeRunValue;
+        [SerializeField] private ApplyPlayerRunSystem _applyPlayerRun;
 
         private World _world;
 
@@ -22,13 +25,23 @@ namespace Assets.Game.Scripts.EntryScripts
 
             player.AddComponent(new RigidbodyComponent() { Value = _playerRb });
             player.AddComponent(new MovementSpeed() { Value = _playerSpeed });
+
             player.AddComponent(new MovementVelocity());
+            player.AddComponent(new PlayerRunValue());
+            player.AddComponent(new PlayerRunStateComponent() { Value = PlayerRunState.Walk });
+            player.AddComponent(new PlayerRunInput() { Value = false });
+
 
             SystemsGroup moveSystems = _world.CreateSystemsGroup();
 
             moveSystems.Add
             (
                 _playerMoveInput,
+                _playerRunInput,
+                _changeRunValue,
+
+                _applyPlayerRun,
+
                 new ApplyMovementVelocitySystem()
             );
 
