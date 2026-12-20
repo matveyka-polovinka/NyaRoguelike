@@ -639,10 +639,10 @@ MonoBehaviour:
     Actions: {fileID: 2025518259}
   _playerRunInput:
     Actions: {fileID: 2025518259}
-    Indicator: {fileID: 8254095694743484601}
   _changeRunValue:
     _timeLimit: 5
     _slowLimit: 1
+    _indicator: {fileID: 8254095694743484601}
   _applyPlayerRun:
     _runMultiply: 2
     _slowMultiply: 0.5
