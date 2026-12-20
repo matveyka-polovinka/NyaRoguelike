@@ -20,6 +20,7 @@ namespace Assets.Game.Scripts.Movement
                 .With<PlayerRunStateComponent>()
                 .With<PlayerRunValue>()
                 .With<PlayerRunInput>()
+                .With<MovementVelocity>()
                 .Build()
                 .Entities[0];
 
@@ -34,9 +35,9 @@ namespace Assets.Game.Scripts.Movement
             ref var time = ref _player.GetComponent<PlayerRunValue>();
             ref var input = ref _player.GetComponent<PlayerRunInput>();
 
-            if (input.Value) // Если мы зажимаем SHIFT
+            if (input.Value && _player.GetComponent<MovementVelocity>().Value != Vector2.zero) // Если мы зажимаем SHIFT и игрок ходит
             {
-                if(state.Value != PlayerRunState.Slow) // Если игрок не устал
+                if (state.Value != PlayerRunState.Slow) // Если игрок не устал
                 {
                     time.Value -= deltaTime;
                     state.Value = PlayerRunState.Run;
@@ -47,10 +48,10 @@ namespace Assets.Game.Scripts.Movement
                         state.Value = PlayerRunState.Slow;
                     }
                 }
-            } 
+            }
             else // Иначе игрок восстанавливается
             {
-                if(time.Value < _slowLimit) // Если игрок устал, то он пока что медленный
+                if (time.Value < _slowLimit) // Если игрок устал, то он пока что медленный
                 {
                     state.Value = PlayerRunState.Slow;
                 }
@@ -59,7 +60,7 @@ namespace Assets.Game.Scripts.Movement
                     state.Value = PlayerRunState.Walk;
                 }
 
-                if(time.Value < _timeLimit) // Если игрок ещё может восполнить силы
+                if (time.Value < _timeLimit) // Если игрок ещё может восполнить силы
                 {
                     time.Value += deltaTime;
                 }
