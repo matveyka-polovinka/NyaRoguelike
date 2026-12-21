@@ -1,7 +1,7 @@
 ﻿using MeowECS;
 using UnityEngine;
 
-namespace Assets.Game.Scripts.Movement
+namespace Assets.Game.Scripts.Movement.Run
 {
     [System.Serializable]
     public sealed class ApplyPlayerRunSystem : SystemBase

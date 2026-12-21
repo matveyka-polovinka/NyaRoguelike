@@ -2,7 +2,7 @@ using MeowECS;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Game.Scripts.Movement
+namespace Assets.Game.Scripts.Movement.MovementInput
 {
     [System.Serializable]
     public sealed class PlayerMoveInputSystem : SystemBase

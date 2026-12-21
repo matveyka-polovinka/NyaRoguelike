@@ -1,4 +1,6 @@
 using Assets.Game.Scripts.Movement;
+using Assets.Game.Scripts.Movement.MovementInput;
+using Assets.Game.Scripts.Movement.Run;
 using MeowECS;
 using UnityEngine;
 

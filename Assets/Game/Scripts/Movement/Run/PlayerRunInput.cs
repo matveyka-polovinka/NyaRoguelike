@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Assets.Game.Scripts.Movement
+namespace Assets.Game.Scripts.Movement.Run
 {
     public struct PlayerRunInput : IComponent
     {

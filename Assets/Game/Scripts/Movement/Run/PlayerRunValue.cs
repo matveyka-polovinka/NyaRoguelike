@@ -1,6 +1,6 @@
 ﻿using MeowECS;
 
-namespace Assets.Game.Scripts.Movement
+namespace Assets.Game.Scripts.Movement.Run
 {
     public struct PlayerRunValue : IComponent
     {
