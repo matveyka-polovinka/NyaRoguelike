@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿using Assets.LimitedGenericFramework;
 
 namespace Assets.Game.Scripts.Fire
 {
@@ -6,16 +6,6 @@ namespace Assets.Game.Scripts.Fire
     {
         public static WeaponInventory Instance = new WeaponInventory();
 
-        private const int c_WeaponCount = 2;
-
-        private Stack<string> _weapons = new(c_WeaponCount);
-        public Stack<string> Weapons 
-        { 
-            get => _weapons;
-            set
-            {
-                if (value.Count <= c_WeaponCount) _weapons = value;
-            }
-        }
+        public LimitedStack<string> Weapons { get; private set; } = new LimitedStack<string>(3);
     }
 }
