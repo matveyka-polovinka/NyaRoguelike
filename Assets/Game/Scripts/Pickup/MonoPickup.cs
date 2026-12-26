@@ -7,7 +7,7 @@ namespace Assets.Game.Scripts.Pickup
     {
         public World World;
 
-        protected const string c_PlayerTag = "Player";
+        private const string c_PlayerTag = "Player";
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag(c_PlayerTag))
@@ -15,6 +15,9 @@ namespace Assets.Game.Scripts.Pickup
                 TriggerMoment(collision.gameObject);
             }
         }
+        private void Start() => Initialize();
+
+        protected virtual void Initialize() { }
         protected abstract void TriggerMoment(GameObject player);
     }
 }

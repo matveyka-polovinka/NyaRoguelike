@@ -31,7 +31,7 @@ namespace Assets.Game.Scripts.EntryScripts
         {
             _world = new World();
 
-            // С У Щ Н О С Т Ь _ И Г Р О К А
+            //    С У Щ Н О С Т Ь _ И Г Р О К А
 
             Entity player = _world.CreateEntity();
 
