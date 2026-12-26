@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+﻿using MeowECS;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Pickup
 {
     public abstract class MonoPickup : MonoBehaviour
     {
+        public World World;
+
         protected const string c_PlayerTag = "Player";
         private void OnTriggerEnter2D(Collider2D collision)
         {
