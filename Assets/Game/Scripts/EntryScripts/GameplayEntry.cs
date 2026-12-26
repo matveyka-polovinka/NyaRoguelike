@@ -1,6 +1,7 @@
 using Assets.Game.Scripts.Movement;
 using Assets.Game.Scripts.Movement.MovementInput;
 using Assets.Game.Scripts.Movement.Run;
+using Assets.Game.Scripts.Pickup;
 using MeowECS;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ namespace Assets.Game.Scripts.EntryScripts
 {
     public sealed class GameplayEntry : MonoBehaviour
     {
-        [Header("Player")]
+        [Header("Player settings")]
 
         [SerializeField] private Rigidbody2D _playerRb;
         [SerializeField] private float _playerSpeed;
@@ -17,11 +18,19 @@ namespace Assets.Game.Scripts.EntryScripts
         [SerializeField] private ChangeRunValueSystem _changeRunValue;
         [SerializeField] private ApplyPlayerRunSystem _applyPlayerRun;
 
+        [Space]
+
+        [Header("Pickup")]
+
+        [SerializeField] private PickupFactory _pickupFactory;
+
         private World _world;
 
         private void Awake()
         {
             _world = new World();
+
+            // С У Щ Н О С Т Ь _ И Г Р О К А
 
             Entity player = _world.CreateEntity();
 
@@ -33,6 +42,7 @@ namespace Assets.Game.Scripts.EntryScripts
             player.AddComponent(new PlayerRunStateComponent() { Value = PlayerRunState.Walk });
             player.AddComponent(new PlayerRunInput() { Value = false });
 
+            //    С И С Т Е М Ы
 
             SystemsGroup moveSystems = _world.CreateSystemsGroup();
 
@@ -48,6 +58,11 @@ namespace Assets.Game.Scripts.EntryScripts
             );
 
             _world.AddSystemsGroup(0, moveSystems);
+
+            //    С С Ы Л К А _ Н А _ М И Р
+
+            _pickupFactory.Initialize(_world);
+            _pickupFactory.CreatePickup<EmptyPickup>();
         }
 
         private void Start() => _world.Initialize();
