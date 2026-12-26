@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 290600183}
   - component: {fileID: 290600184}
+  - component: {fileID: 290600185}
   m_Layer: 0
   m_Name: Pickup factory
   m_TagString: Untagged
@@ -166,6 +167,20 @@ MonoBehaviour:
   _pickupPrefab: {fileID: 3735434510770974362, guid: 147560d9e20ed244ba3dcb425e0696e3, type: 3}
   _spawnPositions:
   - {fileID: 290600183}
+--- !u!114 &290600185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290600182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95c106d61ef16548aceacddd1e98e3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _time: 1
+  _factory: {fileID: 290600184}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,6 +709,7 @@ MonoBehaviour:
     _runMultiply: 2
     _slowMultiply: 0.5
   _pickupFactory: {fileID: 290600184}
+  _pickupFactoryCoroutine: {fileID: 290600185}
 --- !u!114 &2025518259
 MonoBehaviour:
   m_ObjectHideFlags: 0

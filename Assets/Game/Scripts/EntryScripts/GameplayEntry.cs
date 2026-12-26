@@ -23,6 +23,7 @@ namespace Assets.Game.Scripts.EntryScripts
         [Header("Pickup")]
 
         [SerializeField] private PickupFactory _pickupFactory;
+        [SerializeField] private PickupFactoryCoroutine _pickupFactoryCoroutine;
 
         private World _world;
 
@@ -59,9 +60,10 @@ namespace Assets.Game.Scripts.EntryScripts
 
             _world.AddSystemsGroup(0, moveSystems);
 
-            //    С С Ы Л К А _ Н А _ М И Р
+            //    И Н И Ц И А Л И З А Ц И Я 
 
             _pickupFactory.Initialize(_world);
+            _pickupFactoryCoroutine.Initialize();
         }
 
         private void Start() => _world.Initialize();
