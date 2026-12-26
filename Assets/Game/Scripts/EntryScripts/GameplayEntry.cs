@@ -62,7 +62,6 @@ namespace Assets.Game.Scripts.EntryScripts
             //    С С Ы Л К А _ Н А _ М И Р
 
             _pickupFactory.Initialize(_world);
-            _pickupFactory.CreatePickup<EmptyPickup>();
         }
 
         private void Start() => _world.Initialize();
